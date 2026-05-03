@@ -27,9 +27,7 @@
         android:fillColor="@android:color/transparent"
         android:pathData="M54,54 m-30,-30 a42,42 0 0,1 60,0" />
     <!-- Center dot -->
-    <circle
+    <path
         android:fillColor="#FFFFFF"
-        android:cx="54"
-        android:cy="54"
-        android:r="5" />
+        android:pathData="M54,49 C57.3,49 60,51.7 60,55 C60,58.3 57.3,61 54,61 C50.7,61 48,58.3 48,55 C48,51.7 50.7,49 54,49 Z" />
 </vector>

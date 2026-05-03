@@ -29,6 +29,7 @@ class MainActivity : AppCompatActivity() {
     private var isAwaitingNfcPayment = false
     private var currentAmount = 0.0
     private val cadFormat = NumberFormat.getCurrencyInstance(Locale.CANADA_FRENCH)
+    private lateinit var transactionAdapter: TransactionAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -84,9 +85,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupUI() {
+        // Setup transaction adapter
+        transactionAdapter = TransactionAdapter()
+        binding.recentTransactions.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(this)
+        binding.recentTransactions.adapter = transactionAdapter
+
         // Amount keypad
         binding.keypad0.setOnClickListener { appendDigit("0") }
-        binding.keypad00.setOnClickListener { appendDigit("00") }
         binding.keypad1.setOnClickListener { appendDigit("1") }
         binding.keypad2.setOnClickListener { appendDigit("2") }
         binding.keypad3.setOnClickListener { appendDigit("3") }
@@ -287,7 +292,7 @@ class MainActivity : AppCompatActivity() {
         } else {
             binding.recentTransactions.visibility = View.VISIBLE
             binding.emptyTransactions.visibility = View.GONE
-            binding.transactionAdapter.submitList(recent)
+            transactionAdapter.submitList(recent)
         }
     }
 
