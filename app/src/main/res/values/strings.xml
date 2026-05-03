@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NovaPay</string>
+    <string name="nfc_payment">Paiement NFC</string>
+    <string name="charge_button">Encaisser via NFC</string>
+    <string name="approche_carte">Approchez la carte ou l\'appareil</string>
+    <string name="paiement_approuve">Paiement approuvé ✓</string>
+    <string name="traitement">Traitement en cours…</string>
+    <string name="historique">Historique des transactions</string>
+    <string name="parametres">Paramètres</string>
+    <string name="currency_cad">CAD</string>
+</resources>

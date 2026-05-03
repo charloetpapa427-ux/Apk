@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    tools:context=".MainActivity">
+
+    <!-- Header -->
+    <LinearLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:elevation="4dp"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:gravity="center_vertical">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="NovaPay"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:letterSpacing="-0.03" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="2dp">
+
+                <TextView
+                    android:id="@+id/nfcStatusIcon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="✓"
+                    android:textSize="11sp" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/nfcStatusChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:text="NFC actif"
+                    android:textSize="11sp"
+                    android:layout_marginStart="4dp"
+                    app:chipMinHeight="24dp"
+                    app:chipStartPadding="8dp"
+                    app:chipEndPadding="8dp" />
+
+            </LinearLayout>
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btnHistory"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_icon_btn"
+            android:src="@drawable/ic_history"
+            android:padding="10dp"
+            android:contentDescription="Historique"
+            android:layout_marginEnd="8dp" />
+
+        <ImageButton
+            android:id="@+id/btnSettings"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_icon_btn"
+            android:src="@drawable/ic_settings"
+            android:padding="10dp"
+            android:contentDescription="Paramètres" />
+
+    </LinearLayout>
+
+    <!-- Scroll content -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="80dp"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- ========== PAYMENT PANEL ========== -->
+            <LinearLayout
+                android:id="@+id/paymentPanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Amount card -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="4dp"
+                    app:cardBackgroundColor="@color/white">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="24dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Montant à encaisser"
+                            android:textSize="13sp"
+                            android:textColor="@color/gray_500"
+                            android:layout_marginBottom="8dp" />
+
+                        <TextView
+                            android:id="@+id/amountDisplay"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="0,00 $"
+                            android:textSize="48sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/black"
+                            android:gravity="center"
+                            android:letterSpacing="-0.03"
+                            android:layout_marginBottom="16dp" />
+
+                        <!-- Quick amounts -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center">
+
+                            <Button
+                                android:id="@+id/quickAmount5"
+                                style="@style/Widget.Material3.Button.OutlinedButton"
+                                android:layout_width="0dp"
+                                android:layout_height="36dp"
+                                android:layout_weight="1"
+                                android:layout_marginEnd="6dp"
+                                android:text="5 $"
+                                android:textSize="13sp" />
+
+                            <Button
+                                android:id="@+id/quickAmount10"
+                                style="@style/Widget.Material3.Button.OutlinedButton"
+                                android:layout_width="0dp"
+                                android:layout_height="36dp"
+                                android:layout_weight="1"
+                                android:layout_marginEnd="6dp"
+                                android:text="10 $"
+                                android:textSize="13sp" />
+
+                            <Button
+                                android:id="@+id/quickAmount20"
+                                style="@style/Widget.Material3.Button.OutlinedButton"
+                                android:layout_width="0dp"
+                                android:layout_height="36dp"
+                                android:layout_weight="1"
+                                android:layout_marginEnd="6dp"
+                                android:text="20 $"
+                                android:textSize="13sp" />
+
+                            <Button
+                                android:id="@+id/quickAmount50"
+                                style="@style/Widget.Material3.Button.OutlinedButton"
+                                android:layout_width="0dp"
+                                android:layout_height="36dp"
+                                android:layout_weight="1"
+                                android:text="50 $"
+                                android:textSize="13sp" />
+
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Keypad -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="4dp"
+                    app:cardBackgroundColor="@color/white">
+
+                    <GridLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:columnCount="3"
+                        android:padding="12dp">
+
+                        <!-- Row 1 -->
+                        <Button android:id="@+id/keypad1" style="@style/KeypadBtn" android:text="1" />
+                        <Button android:id="@+id/keypad2" style="@style/KeypadBtn" android:text="2" />
+                        <Button android:id="@+id/keypad3" style="@style/KeypadBtn" android:text="3" />
+                        <!-- Row 2 -->
+                        <Button android:id="@+id/keypad4" style="@style/KeypadBtn" android:text="4" />
+                        <Button android:id="@+id/keypad5" style="@style/KeypadBtn" android:text="5" />
+                        <Button android:id="@+id/keypad6" style="@style/KeypadBtn" android:text="6" />
+                        <!-- Row 3 -->
+                        <Button android:id="@+id/keypad7" style="@style/KeypadBtn" android:text="7" />
+                        <Button android:id="@+id/keypad8" style="@style/KeypadBtn" android:text="8" />
+                        <Button android:id="@+id/keypad9" style="@style/KeypadBtn" android:text="9" />
+                        <!-- Row 4 -->
+                        <Button android:id="@+id/keypadDot" style="@style/KeypadBtn" android:text="." />
+                        <Button android:id="@+id/keypad0" style="@style/KeypadBtn" android:text="0" />
+                        <Button android:id="@+id/keypadDelete" style="@style/KeypadBtnAlt" android:text="⌫" />
+
+                    </GridLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Clear + Charge buttons -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="24dp">
+
+                    <Button
+                        android:id="@+id/keypadClear"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="56dp"
+                        android:text="Effacer"
+                        android:layout_marginEnd="10dp"
+                        android:paddingHorizontal="20dp" />
+
+                    <Button
+                        android:id="@+id/btnCharge"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_weight="1"
+                        android:text="Encaisser via NFC →"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:backgroundTint="@color/green"
+                        android:textColor="@color/white"
+                        android:enabled="false"
+                        android:alpha="0.5"
+                        style="@style/Widget.Material3.Button" />
+
+                </LinearLayout>
+
+                <!-- Recent transactions -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Transactions récentes"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/gray_700"
+                    android:layout_marginBottom="10dp" />
+
+                <TextView
+                    android:id="@+id/emptyTransactions"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Aucune transaction pour l'instant"
+                    android:textSize="13sp"
+                    android:textColor="@color/gray_500"
+                    android:visibility="visible" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recentTransactions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:visibility="gone"
+                    tools:itemCount="3"
+                    tools:listitem="@layout/item_transaction" />
+
+            </LinearLayout>
+
+            <!-- ========== NFC WAIT PANEL ========== -->
+            <LinearLayout
+                android:id="@+id/nfcWaitPanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:visibility="gone"
+                android:padding="32dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Montant"
+                    android:textSize="14sp"
+                    android:textColor="@color/gray_500"
+                    android:layout_marginBottom="4dp" />
+
+                <TextView
+                    android:id="@+id/nfcAmount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0,00 $"
+                    android:textSize="42sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/black"
+                    android:letterSpacing="-0.03"
+                    android:layout_marginBottom="40dp" />
+
+                <!-- NFC animation -->
+                <FrameLayout
+                    android:layout_width="160dp"
+                    android:layout_height="160dp"
+                    android:gravity="center"
+                    android:layout_marginBottom="32dp">
+
+                    <View
+                        android:id="@+id/nfcWave2"
+                        android:layout_width="160dp"
+                        android:layout_height="160dp"
+                        android:background="@drawable/circle_wave"
+                        android:alpha="0.3"
+                        android:layout_gravity="center" />
+
+                    <View
+                        android:id="@+id/nfcWave1"
+                        android:layout_width="120dp"
+                        android:layout_height="120dp"
+                        android:background="@drawable/circle_wave"
+                        android:alpha="0.6"
+                        android:layout_gravity="center" />
+
+                    <TextView
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:background="@drawable/circle_green"
+                        android:text="📶"
+                        android:gravity="center"
+                        android:textSize="28sp"
+                        android:layout_gravity="center" />
+
+                </FrameLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Approchez la carte ou l'appareil"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/black"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Paiement sans contact NFC"
+                    android:textSize="13sp"
+                    android:textColor="@color/gray_500"
+                    android:layout_marginBottom="40dp" />
+
+                <Button
+                    android:id="@+id/btnCancelNfc"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:text="Annuler" />
+
+            </LinearLayout>
+
+            <!-- ========== PROCESSING PANEL ========== -->
+            <LinearLayout
+                android:id="@+id/processingPanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:visibility="gone"
+                android:padding="60dp">
+
+                <ProgressBar
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:indeterminate="true"
+                    android:indeterminateTint="@color/green"
+                    android:layout_marginBottom="24dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Traitement en cours..."
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/black"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Ne retirez pas la carte"
+                    android:textSize="13sp"
+                    android:textColor="@color/gray_500" />
+
+            </LinearLayout>
+
+            <!-- ========== SUCCESS PANEL ========== -->
+            <LinearLayout
+                android:id="@+id/successPanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:visibility="gone"
+                android:padding="48dp">
+
+                <TextView
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:background="@drawable/circle_green"
+                    android:text="✓"
+                    android:gravity="center"
+                    android:textSize="36sp"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="24dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Paiement approuvé"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/black"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:id="@+id/successAmount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0,00 $"
+                    android:textSize="36sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/green"
+                    android:letterSpacing="-0.03"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Transaction réussie · CAD"
+                    android:textSize="13sp"
+                    android:textColor="@color/gray_500" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

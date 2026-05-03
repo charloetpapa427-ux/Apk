@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="green">#22c55e</color>
+    <color name="green_dark">#16a34a</color>
+    <color name="green_light">#dcfce7</color>
+    <color name="black">#111827</color>
+    <color name="white">#FFFFFF</color>
+    <color name="background">#F3F4F6</color>
+    <color name="gray_100">#F3F4F6</color>
+    <color name="gray_500">#6B7280</color>
+    <color name="gray_700">#374151</color>
+    <color name="error">#dc2626</color>
+    <color name="error_light">#fee2e2</color>
+    <color name="warning_light">#fef9c3</color>
+
+    <!-- Material theme colors -->
+    <color name="colorPrimary">#22c55e</color>
+    <color name="colorPrimaryVariant">#16a34a</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorSecondary">#111827</color>
+    <color name="colorOnSecondary">#FFFFFF</color>
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorOnSurface">#111827</color>
+</resources>
